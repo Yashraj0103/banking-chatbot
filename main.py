@@ -5,6 +5,10 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import os, shutil
+
+# Create required folders if they don't exist
+os.makedirs("uploads", exist_ok=True)
+os.makedirs("data", exist_ok=True)
 from rag import get_answer, ingest_single_file
 
 app = FastAPI(title="Banking Support Chatbot API")
